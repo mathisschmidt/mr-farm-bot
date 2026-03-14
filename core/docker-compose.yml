@@ -1,0 +1,51 @@
+version: "3.8"
+
+# Shared network so all nodes see each other (DDS discovery)
+networks:
+  ros2_net:
+    driver: bridge
+
+services:
+
+  motor_node:
+    build: .
+    command: bash -c "source /opt/ros/humble/setup.bash && python3 nodes/motor_node.py"
+    networks:
+      - ros2_net
+    environment:
+      - ROS_DOMAIN_ID=0  # all nodes must share the same domain ID
+
+  ultrasonic_node:
+    build: .
+    command: bash -c "source /opt/ros/humble/setup.bash && python3 nodes/ultrasonic_node.py"
+    networks:
+      - ros2_net
+    environment:
+      - ROS_DOMAIN_ID=0
+#
+#  camera_node:
+#    build: .
+#    command: bash -c "source /opt/ros/humble/setup.bash && python3 nodes/camera_node.py"
+#    networks:
+#      - ros2_net
+#    environment:
+#      - ROS_DOMAIN_ID=0
+#
+#  navigation_node:
+#    build: .
+#    command: bash -c "source /opt/ros/humble/setup.bash && python3 nodes/navigation_node.py"
+#    networks:
+#      - ros2_net
+#    environment:
+#      - ROS_DOMAIN_ID=0
+
+  # rosbridge lets you send commands from your browser or any HTTP client
+  rosbridge:
+    build: .
+    command: ros2 launch rosbridge_server rosbridge_websocket_launch.xml
+    networks:
+      - ros2_net
+    ports:
+      - "9090:9090"
+    environment:
+      - ROS_DOMAIN_ID=0
