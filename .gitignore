@@ -1,0 +1,5 @@
+/core/.venv/lib/python3.13/site-packages/_virtualenv.pth
+/core/.venv/lib/python3.13/site-packages/_virtualenv.py
+/core/.venv/*
+/core/.idea/*
+/tool/.idea/*
